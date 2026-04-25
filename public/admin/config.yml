@@ -1,0 +1,30 @@
+backend:
+  name: github
+  repo: hirenkothiya/curved-concrete-vadodara
+  branch: master
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "projects"
+    label: "Portfolio Projects"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Category", name: "category", widget: "select", options: ["Architecture", "Interior", "Renovation", "Other projects"]}
+      - {label: "Image", name: "img", widget: "image"}
+      - {label: "Has 3D Tour?", name: "has3D", widget: "boolean", default: false}
+      - {label: "Size (Masonry grid)", name: "size", widget: "select", options: ["large", "tall", "wide", "square"]}
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Cover Image", name: "image", widget: "image", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}

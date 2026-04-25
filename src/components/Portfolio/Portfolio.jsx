@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Play } from 'lucide-react';
+import { Play, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import './Portfolio.css';
 
 const projects = [
@@ -15,6 +16,7 @@ const categories = ['All', 'Architecture', 'Interior', 'Renovation', 'Other proj
 
 const Portfolio = () => {
   const [filter, setFilter] = useState('All');
+  const [active3D, setActive3D] = useState(null);
 
   const filteredProjects = filter === 'All' ? projects : projects.filter(p => p.category === filter);
 
@@ -37,25 +39,63 @@ const Portfolio = () => {
         </div>
       </div>
 
-      <div className="portfolio-grid container">
-        {filteredProjects.map(project => (
-          <div key={project.id} className={`portfolio-item ${project.size}`}>
-            <img src={project.img} alt={project.title} className="portfolio-img" />
-            <div className="portfolio-overlay">
-              <div className="portfolio-info">
-                <span className="portfolio-category">{project.category}</span>
-                <h3 className="portfolio-item-title">{project.title}</h3>
-              </div>
-              {project.has3D && (
-                <div className="virtual-tour-badge">
-                  <Play fill="currentColor" size={16} className="play-icon" />
-                  3D Tour
+      <motion.div layout className="portfolio-grid container">
+        <AnimatePresence>
+          {filteredProjects.map(project => (
+            <motion.div 
+              layout
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.4 }}
+              key={project.id} 
+              className={`portfolio-item ${project.size}`}
+            >
+              <img src={project.img} alt={project.title} className="portfolio-img" />
+              <div className="portfolio-overlay">
+                <div className="portfolio-info">
+                  <span className="portfolio-category">{project.category}</span>
+                  <h3 className="portfolio-item-title">{project.title}</h3>
                 </div>
-              )}
+                {project.has3D && (
+                  <button className="virtual-tour-badge" onClick={() => setActive3D(project)}>
+                    <Play fill="currentColor" size={16} className="play-icon" />
+                    Launch 3D
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* 3D Modal */}
+      <AnimatePresence>
+        {active3D && (
+          <motion.div 
+            className="modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div className="modal-content">
+              <button className="close-modal" onClick={() => setActive3D(null)}><X size={24} /></button>
+              <div className="modal-3d-container">
+                <div className="placeholder-3d">
+                  <motion.div 
+                    animate={{ rotateY: 360 }} 
+                    transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+                    className="cube"
+                  >
+                    Interactive 3D View for {active3D.title}
+                  </motion.div>
+                  <p>3D WebGL viewer integration required (e.g. Three.js / Matterport)</p>
+                </div>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

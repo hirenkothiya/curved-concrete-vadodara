@@ -162,3 +162,5 @@
 .play-icon {
   color: var(--accent-gold);
 }
+
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; justify-content: center; align-items: center; } .modal-content { background: var(--text-dark); width: 90%; max-width: 1000px; height: 80vh; position: relative; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; } .close-modal { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: white; cursor: pointer; z-index: 10; } .modal-3d-container { flex-grow: 1; display: flex; justify-content: center; align-items: center; background: #111; color: var(--accent-gold); flex-direction: column; text-align: center; } .cube { padding: 4rem; border: 1px solid var(--accent-gold); margin-bottom: 2rem; transform-style: preserve-3d; background: rgba(197, 160, 89, 0.1); font-family: var(--font-header); }

@@ -1,0 +1,59 @@
+.about {
+  background-color: var(--bg-color);
+  padding: 8rem 0;
+  border-top: 1px solid var(--concrete-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--concrete-dark);
+  margin-bottom: 1.5rem;
+}
+
+.about-mission {
+  background-color: #fff;
+  padding: 3rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+  border-left: 4px solid var(--accent-gold);
+}
+
+.mission-title {
+  font-family: var(--font-header);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: var(--text-dark);
+}
+
+.mission-list {
+  list-style: none;
+  padding: 0;
+}
+
+.mission-list li {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: var(--concrete-dark);
+  line-height: 1.6;
+}
+
+.mission-list strong {
+  color: var(--text-dark);
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-header);
+  letter-spacing: 0.5px;
+}
