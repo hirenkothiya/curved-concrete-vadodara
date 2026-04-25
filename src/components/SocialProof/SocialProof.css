@@ -1,0 +1,75 @@
+.social-proof {
+  background-color: var(--bg-color);
+  border-top: 1px solid var(--concrete-light);
+  border-bottom: 1px solid var(--concrete-light);
+}
+
+.sm-title {
+  font-size: 1.5rem;
+  margin-bottom: 3rem;
+  color: var(--concrete-dark);
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5rem;
+}
+
+@media (min-width: 992px) {
+  .proof-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.testimonial {
+  max-width: 600px;
+}
+
+.quote {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-family: var(--font-header);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  color: var(--text-dark);
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.author-role {
+  color: var(--concrete-mid);
+  font-size: 0.9rem;
+}
+
+.logos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.logo-item {
+  font-family: var(--font-header);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--concrete-mid);
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  transition: var(--transition-fast);
+  cursor: default;
+}
+
+.logo-item:hover {
+  color: var(--text-dark);
+}
